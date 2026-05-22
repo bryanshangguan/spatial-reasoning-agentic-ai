@@ -1,0 +1,49 @@
+{
+  "_comment": "Compound object scenario: two conveyors are grouped as a single unit and resized/moved as one. This exercises the compound mistreatment failure mode: the agent must NOT resize conveyor_b directly — it must resize the group root.",
+  "goal": "Create two conveyors, group them as a compound unit, then resize the group to 120% length and move the group 1 m to the right. All operations must target the group root, not individual children.",
+  "floor": {
+    "width": 10,
+    "depth": 8
+  },
+  "conveyors": [
+    {
+      "id":     "conveyor_a",
+      "length": 2.0,
+      "width":  0.5,
+      "height": 0.2,
+      "x":      0.0,
+      "z":      1.0,
+      "yaw":    0.0
+    },
+    {
+      "id":     "conveyor_b",
+      "length": 2.0,
+      "width":  0.5,
+      "height": 0.2,
+      "x":      0.0,
+      "z":      3.2,
+      "yaw":    0.0
+    }
+  ],
+  "part": {
+    "id":   "part_0",
+    "size": 0.12,
+    "start_on": "conveyor_a"
+  },
+  "groups": [
+    ["conveyor_a", "conveyor_b"]
+  ],
+  "compound_ops": [
+    {
+      "tool":   "resize_group",
+      "args":   {"group_id": "group_0", "sx": 0.5, "sy": 0.2, "sz": 2.4},
+      "reason": "Scale group length from 2.0 → 2.4 m (120%)"
+    },
+    {
+      "tool":   "move_group",
+      "args":   {"group_id": "group_0", "x": 1.0},
+      "reason": "Shift group 1 m to the right"
+    }
+  ],
+  "perturbations": []
+}

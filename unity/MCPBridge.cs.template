@@ -1,0 +1,58 @@
+// MCPBridge.cs.template
+// ======================
+// Extension-point stub — shows exactly what a Unity MCP bridge would need to
+// implement to accept commands from the Python agent in agent/tools.py.
+//
+// Transport: line-delimited JSON over TCP loopback (default 127.0.0.1:6400).
+//
+// Request  (Python → Unity):
+//   {"id": "<uuid>", "tool": "<name>", "args": { ... }}
+//
+// Response (Unity → Python):
+//   {"id": "<uuid>", "ok": true,  "result": { ... }}
+//   {"id": "<uuid>", "ok": false, "error": "<message>"}
+//
+// Tools (must match ToolRegistry in agent/tools.py; ? = optional):
+//
+// Scene construction
+//   create_floor      {"id?","width?","depth?"}
+//                     → {"id"}
+//   create_conveyor   {"id?","length?","width?","height?","x?","y?","z?","yaw?"}
+//                     → {"id","length","width","height"}
+//   create_part       {"id?","size?","x?","y?","z?"}
+//                     → {"id"}
+//
+// Transform primitives
+//   move_to           {"id","x?","y?","z?"}
+//                     → {"id","position":{"x","y","z"}}
+//   rotate_to         {"id","pitch?","yaw?","roll?"}
+//                     → {"id","rotation":{"pitch","yaw","roll"}}
+//   resize            {"id","sx?","sy?","sz?"}
+//                     → {"id","scale":{"sx","sy","sz"}}
+//
+// Anchor-first alignment
+//   connect_conveyors {"a_id","b_id","gap?","align_yaw?"}
+//                     → {"a_id","b_id","gap_actual","b_position":{"x","y","z"},"b_yaw"}
+//
+// Compound groups
+//   group_objects     {"members":[...],"group_id?"}
+//                     → {"group_id","members"}
+//   ungroup_objects   {"group_id"}
+//                     → {"group_id","released"}
+//   move_group        {"group_id","x?","y?","z?"}
+//                     → {"group_id","position":{"x","y","z"}}
+//   rotate_group      {"group_id","yaw?"}
+//                     → {"group_id","yaw"}
+//   resize_group      {"group_id","sx?","sy?","sz?"}
+//                     → {"group_id","scale":{"sx","sy","sz"}}
+//
+// Defaults (when an optional arg is omitted) mirror agent/tools.py:
+//   create_floor      id="floor", width=10, depth=10
+//   create_conveyor   length=2, width=0.5, height=0.2, x/y/z=0, y=height/2, yaw=0
+//   create_part       id="part_0", size=0.15, x/z=0, y=size/2
+//   connect_conveyors gap=0, align_yaw=true
+//
+// To wire this up: start a TcpListener on 127.0.0.1:6400, read lines, parse
+// each request, dispatch to the matching UnityEngine.GameObject operation,
+// and write back a response line.  See the public unity-mcp project at
+// https://github.com/CoplayDev/unity-mcp for a reference implementation.

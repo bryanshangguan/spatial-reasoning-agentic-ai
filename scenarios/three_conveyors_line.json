@@ -1,0 +1,48 @@
+{
+  "_comment": "Baseline scenario: floor + 3 conveyors in a line + cube part. The MockedBackend will create all three conveyors at approximate positions, then call connect_conveyors() to snap them together anchor-first.",
+  "goal": "Build a three-conveyor line so that a box part can plausibly travel from conveyor_a to conveyor_c without gaps or misalignment.",
+  "floor": {
+    "width": 12,
+    "depth": 6
+  },
+  "conveyors": [
+    {
+      "id":     "conveyor_a",
+      "length": 2.0,
+      "width":  0.5,
+      "height": 0.2,
+      "x":      0.0,
+      "z":      1.0,
+      "yaw":    0.0,
+      "_comment": "Z=1: rough initial placement; connect_conveyors will correct neighbours"
+    },
+    {
+      "id":     "conveyor_b",
+      "length": 2.0,
+      "width":  0.5,
+      "height": 0.2,
+      "x":      0.0,
+      "z":      3.2,
+      "yaw":    0.0,
+      "_comment": "Z=3.2 leaves a 0.2 m gap that connect_conveyors will close to 0"
+    },
+    {
+      "id":     "conveyor_c",
+      "length": 2.0,
+      "width":  0.5,
+      "height": 0.2,
+      "x":      0.0,
+      "z":      5.5,
+      "yaw":    0.0,
+      "_comment": "Z=5.5 leaves a 0.3 m gap"
+    }
+  ],
+  "part": {
+    "id":   "part_0",
+    "size": 0.15,
+    "start_on": "conveyor_a"
+  },
+  "groups": [],
+  "compound_ops": [],
+  "perturbations": []
+}

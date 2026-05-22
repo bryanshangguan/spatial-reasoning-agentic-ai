@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "spatial-reasoning-agentic-ai"
+version = "0.1.0"
+description = "Agent-assisted 3D conveyor-line assembly: spatial reasoning POC"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["agent*", "experiments*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

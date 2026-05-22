@@ -1,0 +1,61 @@
+{
+  "_comment": "Error injection scenario. After building and connecting the conveyor chain, perturbations are applied to introduce the failure modes described in the brief (gaps, rotation drift, height mismatch). The validation + repair layer must detect and correct all of them.",
+  "goal": "Build a three-conveyor line, then recover from injected spatial errors: a gap, a yaw rotation drift, and a height mismatch.",
+  "floor": {
+    "width": 12,
+    "depth": 6
+  },
+  "conveyors": [
+    {
+      "id":     "conveyor_a",
+      "length": 2.0,
+      "width":  0.5,
+      "height": 0.2,
+      "x":      0.0,
+      "z":      1.0,
+      "yaw":    0.0
+    },
+    {
+      "id":     "conveyor_b",
+      "length": 2.0,
+      "width":  0.5,
+      "height": 0.2,
+      "x":      0.0,
+      "z":      3.2,
+      "yaw":    0.0
+    },
+    {
+      "id":     "conveyor_c",
+      "length": 2.0,
+      "width":  0.5,
+      "height": 0.2,
+      "x":      0.0,
+      "z":      5.5,
+      "yaw":    0.0
+    }
+  ],
+  "part": {
+    "id":   "part_0",
+    "size": 0.15,
+    "start_on": "conveyor_a"
+  },
+  "groups": [],
+  "compound_ops": [],
+  "perturbations": [
+    {
+      "tool":   "move_to",
+      "args":   {"id": "conveyor_b", "z": 3.4},
+      "reason": "INJECT: 0.4 m gap between conveyor_a and conveyor_b (within MAX_REPAIRABLE_GAP=0.5 m; repaired by snap_to_anchor)"
+    },
+    {
+      "tool":   "rotate_to",
+      "args":   {"id": "conveyor_c", "yaw": 3.5},
+      "reason": "INJECT: 3.5° yaw drift on conveyor_c (should be repaired by axis_align)"
+    },
+    {
+      "tool":   "move_to",
+      "args":   {"id": "conveyor_b", "y": 0.15},
+      "reason": "INJECT: height mismatch on conveyor_b top surface (should be repaired by raise_to_floor)"
+    }
+  ]
+}
